@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.p3pp3rf1y.sophisticatedcore.controller.ControllerBlockEntityBase;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageIOBlockEntity;
+import net.p3pp3rf1y.sophisticatedstorage.block.StorageInputBlockEntity;
 import net.p3pp3rf1y.sophisticatedstorage.init.ModBlocks;
 import org.slf4j.Logger;
 
@@ -21,7 +22,6 @@ public final class StockLinkCompat {
 		InventoryIdentifier.Finder finder = StockLinkCompat::find;
 		register(logger, ModBlocks.CONTROLLER.get(), finder);
 		register(logger, ModBlocks.STORAGE_IO.get(), finder);
-		register(logger, ModBlocks.STORAGE_INPUT.get(), finder);
 		register(logger, ModBlocks.STORAGE_OUTPUT.get(), finder);
 	}
 
@@ -44,9 +44,12 @@ public final class StockLinkCompat {
 		if (blockEntity instanceof ControllerBlockEntityBase)
 			return new ControllerInventoryId(level, facePos);
 
+		if (blockEntity instanceof StorageInputBlockEntity)
+			return null;
+
 		if (blockEntity instanceof StorageIOBlockEntity io && io.getControllerPos().isPresent())
 			return new ControllerInventoryId(level, io.getControllerPos().get());
 
-		return new InventoryIdentifier.Single(facePos);
+		return null;
 	}
 }
