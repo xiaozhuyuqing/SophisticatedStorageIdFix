@@ -8,6 +8,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
+displayTest="IGNORE_ALL_VERSION"
 description='''
 ${mod_description}
 '''
@@ -15,34 +16,34 @@ ${mod_description}
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.229,)"
+versionRange="[21.1.0,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
-versionRange="${minecraft_version_range}"
+versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="create"
 type="required"
-versionRange="[6.0.10,6.1.0)"
-ordering="AFTER"
+versionRange="[6.0.0,)"
+ordering="NONE"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="sophisticatedcore"
-type="required"
-versionRange="[1.5.28,1.5.29)"
-ordering="AFTER"
+type="optional"
+versionRange="[1.5.0,)"
+ordering="NONE"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="sophisticatedstorage"
-type="required"
-versionRange="[1.6.16,1.6.17)"
-ordering="AFTER"
+type="optional"
+versionRange="[1.6.0,)"
+ordering="NONE"
 side="BOTH"

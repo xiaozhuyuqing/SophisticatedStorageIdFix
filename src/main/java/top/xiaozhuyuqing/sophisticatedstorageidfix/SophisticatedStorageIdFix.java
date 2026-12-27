@@ -2,6 +2,7 @@ package top.xiaozhuyuqing.sophisticatedstorageidfix;
 
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
@@ -16,6 +17,9 @@ public class SophisticatedStorageIdFix {
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> StockLinkCompat.register(LOGGER));
+		event.enqueueWork(() -> {
+			if (ModList.get().isLoaded("sophisticatedstorage"))
+				StockLinkCompat.register(LOGGER);
+		});
 	}
 }
