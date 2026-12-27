@@ -4,7 +4,7 @@
 
 ## 原理
 
-为 Storage Controller、Storage I/O、Storage Output 注册 `InventoryIdentifier`。控制器的标识基于自身位置，I/O 端口的标识基于其 `controllerPos`，同一网络内两者生成相同的 id；未连接控制器的 I/O 端口不返回标识。Storage Input 是只插入端口，不参与注册。
+为 Storage Controller、Storage I/O、Storage Output 注册 `InventoryIdentifier`。控制器的标识基于自身位置，I/O 端口的标识基于其 `controllerPos`，同一网络内两者生成相同的 id；未连接控制器的 I/O 端口不返回标识。Storage Input 是只插入端口，不参与注册。Limited Barrel 与 Shulker Box 返回基于自身位置的 `Single` 标识。
 
 ## 版本
 

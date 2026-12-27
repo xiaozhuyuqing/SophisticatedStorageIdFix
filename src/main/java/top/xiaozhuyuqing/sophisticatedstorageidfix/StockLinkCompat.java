@@ -9,10 +9,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.p3pp3rf1y.sophisticatedcore.controller.ControllerBlockEntityBase;
+import net.p3pp3rf1y.sophisticatedstorage.block.LimitedBarrelBlock;
+import net.p3pp3rf1y.sophisticatedstorage.block.ShulkerBoxBlock;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageIOBlockEntity;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageInputBlockEntity;
 import net.p3pp3rf1y.sophisticatedstorage.init.ModBlocks;
 import org.slf4j.Logger;
+
+import javax.annotation.Nullable;
 
 public final class StockLinkCompat {
 	private StockLinkCompat() {
@@ -23,6 +27,14 @@ public final class StockLinkCompat {
 		register(logger, ModBlocks.CONTROLLER.get(), finder);
 		register(logger, ModBlocks.STORAGE_IO.get(), finder);
 		register(logger, ModBlocks.STORAGE_OUTPUT.get(), finder);
+		InventoryIdentifier.REGISTRY.registerProvider(StockLinkCompat::finderForBlock);
+	}
+
+	@Nullable
+	static InventoryIdentifier.Finder finderForBlock(Block block) {
+		if (block instanceof LimitedBarrelBlock || block instanceof ShulkerBoxBlock)
+			return (level, state, face) -> new InventoryIdentifier.Single(face.getPos());
+		return null;
 	}
 
 	private static void register(Logger logger, Block block, InventoryIdentifier.Finder finder) {
