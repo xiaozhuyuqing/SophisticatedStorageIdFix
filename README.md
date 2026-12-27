@@ -1,0 +1,2 @@
+# SophisticatedStorageIdFix
+为精妙存储模组提供存储id，以解决机械动力模组的仓储链接站重复识别的问题
